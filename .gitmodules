@@ -1748,3 +1748,8 @@
 	path = src/content/sermons/2026-11-29-och-ist-der-niedlich
 	url = git@github.com:pfr-christoph-fischer/predigt-2026-11-29-och-ist-der-niedlich.git
 	branch = main
+
+[submodule "src/content/sermons/2026-11-29-gar-nicht-niedlich"]
+	path = src/content/sermons/2026-11-29-gar-nicht-niedlich
+	url = git@github.com:pfr-christoph-fischer/predigt-2026-11-29-gar-nicht-niedlich.git
+	branch = main
