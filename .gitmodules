@@ -1763,3 +1763,8 @@
 	path = src/content/sermons/2026-12-20-das-letzte-lachen
 	url = git@github.com:pfr-christoph-fischer/predigt-2026-12-20-das-letzte-lachen.git
 	branch = main
+
+[submodule "src/content/sermons/2026-12-24-immer-noch-kalte-fuesse"]
+	path = src/content/sermons/2026-12-24-immer-noch-kalte-fuesse
+	url = git@github.com:pfr-christoph-fischer/predigt-2026-12-24-immer-noch-kalte-fuesse.git
+	branch = main
