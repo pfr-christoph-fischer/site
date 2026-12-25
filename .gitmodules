@@ -1768,3 +1768,8 @@
 	path = src/content/sermons/2026-12-24-immer-noch-kalte-fuesse
 	url = git@github.com:pfr-christoph-fischer/predigt-2026-12-24-immer-noch-kalte-fuesse.git
 	branch = main
+
+[submodule "src/content/sermons/2026-12-25-schau-mal-wer-da-kommt"]
+	path = src/content/sermons/2026-12-25-schau-mal-wer-da-kommt
+	url = git@github.com:pfr-christoph-fischer/predigt-2026-12-25-schau-mal-wer-da-kommt.git
+	branch = main
