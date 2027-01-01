@@ -2,6 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { Buffer } from "node:buffer";
 import { loadEnv } from "./lib/env.mjs";
+import {
+  defaultOpenSourceRepositories,
+  isExcludedGithubRepository,
+  sourceListFromEnv
+} from "./lib/open-source-repos.mjs";
 
 const projectRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 loadEnv(projectRoot);
@@ -13,13 +18,6 @@ const prune = process.argv.includes("--prune");
 const dryRun = process.argv.includes("--dry-run");
 const fallbackLicenseName = "GPL 3.0+";
 const fallbackLicenseUrl = "https://www.gnu.org/licenses/gpl-3.0.txt";
-
-function splitList(value) {
-  return String(value || "")
-    .split(",")
-    .map((entry) => entry.trim())
-    .filter(Boolean);
-}
 
 function slugify(input) {
   return String(input || "")
@@ -264,6 +262,7 @@ function repoToMarkdown(repo) {
     `license: ${escapeYamlString(repo.license)}`,
     `license_url: ${escapeYamlString(repo.licenseUrl || "")}`,
     `repository_language: ${escapeYamlString(repo.language)}`,
+    "submodule_skip: true",
     "tags:"
   ];
 
@@ -349,8 +348,8 @@ function cleanupLegacyImportedRepos() {
 }
 
 async function importGithubRepos() {
-  const users = splitList(process.env.OPEN_SOURCE_GITHUB_USERS);
-  const orgs = splitList(process.env.OPEN_SOURCE_GITHUB_ORGS);
+  const users = sourceListFromEnv(process.env, "OPEN_SOURCE_GITHUB_USERS", defaultOpenSourceRepositories.githubUsers);
+  const orgs = sourceListFromEnv(process.env, "OPEN_SOURCE_GITHUB_ORGS", defaultOpenSourceRepositories.githubOrgs);
   const headers = {
     "User-Agent": "christoph-fischer-2026-importer",
     "Accept": "application/vnd.github+json"
@@ -376,7 +375,7 @@ async function importGithubRepos() {
     repos.push(...items.map((repo) => normalizeGithubRepo(repo, "organization")));
   }
 
-  const filtered = repos.filter((repo) => !repo.fork || includeForks);
+  const filtered = repos.filter((repo) => (!repo.fork || includeForks) && !isExcludedGithubRepository(repo));
   const enriched = [];
   for (const repo of filtered) {
     enriched.push(await enrichGithubRepo(repo, headers));
@@ -386,8 +385,8 @@ async function importGithubRepos() {
 }
 
 async function importCodebergRepos() {
-  const users = splitList(process.env.OPEN_SOURCE_CODEBERG_USERS);
-  const orgs = splitList(process.env.OPEN_SOURCE_CODEBERG_ORGS);
+  const users = sourceListFromEnv(process.env, "OPEN_SOURCE_CODEBERG_USERS", defaultOpenSourceRepositories.codebergUsers);
+  const orgs = sourceListFromEnv(process.env, "OPEN_SOURCE_CODEBERG_ORGS", defaultOpenSourceRepositories.codebergOrgs);
   const headers = { Accept: "application/json" };
   if (process.env.OPEN_SOURCE_CODEBERG_TOKEN) {
     headers.Authorization = `token ${process.env.OPEN_SOURCE_CODEBERG_TOKEN}`;

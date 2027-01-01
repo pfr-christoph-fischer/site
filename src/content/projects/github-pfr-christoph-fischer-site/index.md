@@ -1,25 +1,25 @@
 ---
-title: site
-summary: 'Eleventy based rebuild of christoph fischer.de with:'
-date: 2026-06-02T00:00:00.000Z
-updated: 2026-06-02T00:00:00.000Z
-repository_owner: peregrinus
-repository_owner_url: 'https://christoph-fischer.de'
-repository_url: 'https://codeberg.org/peregrinus/site'
-repository_platform: Codeberg
-homepage_url: ''
-license: GPL 3.0+
-license_url: 'https://www.gnu.org/licenses/gpl-3.0.txt'
-language: JavaScript
-tags:
-  - project
-  - open-source
-  - codeberg
-  - user
-  - javascript
-technologies:
-  - JavaScript
+title: "site"
+summary: "Eleventy based rebuild of christoph fischer.de with:"
+date: 2026-09-27
+updated: 2027-01-01
+repository_owner: "pfr-christoph-fischer"
+repository_owner_url: "https://github.com/pfr-christoph-fischer"
+repository_url: "https://github.com/pfr-christoph-fischer/site"
+repository_platform: "GitHub"
+homepage_url: ""
+license: "GPL 3.0+"
+license_url: "https://www.gnu.org/licenses/gpl-3.0.txt"
+repository_language: "JavaScript"
 submodule_skip: true
+tags:
+  - "project"
+  - "open-source"
+  - "github"
+  - "organization"
+  - "javascript"
+technologies:
+  - "JavaScript"
 ---
 
 # 2026 Static Rebuild
@@ -34,7 +34,11 @@ Eleventy-based rebuild of `christoph-fischer.de` with:
 
 This README is the short operator overview. The fuller runbook is here:
 
-- `2026/docs/RUNBOOK.md`
+- 2026/docs/RUNBOOK.md
+
+Server-side ActivityPub installation behind Caddy is documented here:
+
+- docs/ACTIVITYPUB_SERVER_SETUP.md
 
 ## Requirements
 
@@ -67,7 +71,40 @@ Full static build with validation:
 npm run build
 ```
 
-This clears `_site/` first, then rebuilds it completely.
+This is the fast incremental build. It keeps `_site/` in place so unchanged media derivatives and copied entry assets are reused, and now runs automated WCAG audits against a representative set of generated pages before the search index step.
+
+For a full clean rebuild:
+
+```bash
+npm run build:clean
+```
+
+Production deployment is automated by GitHub Actions. Every push to `main`
+builds a clean site in CI and deploys only the resulting `_site/` artifact to
+`peregrinus@toph.de:/home/peregrinus/sites/christoph-fischer.de/`. The workflow
+is also available through `workflow_dispatch`.
+
+The repository must have these GitHub configuration values for deployment:
+
+- secret `DEPLOY_SSH_PRIVATE_KEY`: private key authorized for `peregrinus@toph.de`
+- secret `DEPLOY_SSH_KNOWN_HOSTS`: pinned `known_hosts` entry for `toph.de`
+- optional variables `INFLUENCE_FEED_URL` and `SHARE_BATCH_URLS`
+- optional secrets `INFLUENCE_FEED_USERNAME` and `INFLUENCE_FEED_PASSWORD`
+
+The local `npm run deploy` command remains available for explicit operator
+deployments, but it is not used by the GitHub Actions workflow.
+
+Run the representative accessibility audit by itself:
+
+```bash
+npm run audit:a11y
+```
+
+Run the slower full-site Pa11y crawl plus the representative Axe pass:
+
+```bash
+npm run audit:a11y:full
+```
 
 Import repository entries from GitHub and Codeberg:
 
@@ -93,6 +130,12 @@ Build, deploy, and federate newly released public content:
 
 ```bash
 npm run publish
+```
+
+Deploy the backend code bundle and generated backend `.env` to `BACKEND_SERVER_PATH`:
+
+```bash
+npm run deploy:backend
 ```
 
 ## Sermon Workflow
@@ -129,7 +172,7 @@ npm run publish
 
 ## Open Source Workflow
 
-Repository entries are imported as normal content pages under `src/content/projects/imported/`.
+Repository entries are imported as normal content pages under `src/content/projects/`.
 They are published under `/open-source/`.
 
 Dry run:
@@ -145,7 +188,7 @@ npm run import:open-source
 ```
 
 Include organization repositories by setting `OPEN_SOURCE_GITHUB_ORGS` and/or `OPEN_SOURCE_CODEBERG_ORGS` in `.env`.
-The full operator details are documented in `2026/docs/RUNBOOK.md`.
+The full operator details are documented in 2026/docs/RUNBOOK.md.
 
 Optional cleanup of no-longer-present imported repositories:
 
@@ -189,7 +232,7 @@ date: 2026-06-02
 subtitle: Ein moeglicher Untertitel
 audio: episode.mp3
 audio_duration: 28:14
-cover: erste-folge.jpg
+cover: christoph-talks.jpg
 cover_alt: Covermotiv der Folge.
 episode_number: 1
 season_number: 1
@@ -204,7 +247,7 @@ After the files are in place, the series appears automatically:
 - with its own feed on `/podcast/<show>/feed.xml`
 - in search and sitemap
 
-The existing sermon podcast stays separate at `/podcast.xml` and is represented by `Christoph predigt` in the overview. Full operator notes are in `2026/docs/RUNBOOK.md`.
+The existing sermon podcast stays separate at `/podcast.xml` and is represented by `Christoph predigt` in the overview. Full operator notes are in 2026/docs/RUNBOOK.md.
 
 ## ActivityPub Notes
 
@@ -228,13 +271,13 @@ The inbox requires valid HTTP signatures by default, outbound delivery retries a
 
 A Caddy example is included here:
 
-- `2026/deploy/Caddyfile.activitypub`
+- 2026/deploy/Caddyfile.activitypub
 
 Use a public HTTPS `ACTIVITYPUB_BASE_URL` in `.env`, even if the backend itself listens only on `127.0.0.1`.
 
 ## Accessibility Standard
 
-Target standard is WCAG 2.2 AA across the whole site, with AAA applied where feasible without harming content clarity.
+Target standard is WCAG 2.2 AA for editorial decisions, with automated build checks enforcing WCAG 2.2 AAA-applicable rules for contrast, names, structure, and repeated-link purpose where the tooling can verify them.
 
 ## Repository Layout
 
@@ -249,3 +292,4 @@ Target standard is WCAG 2.2 AA across the whole site, with AAA applied where fea
 
 
 <!-- managed-by: import-open-source-repos -->
+

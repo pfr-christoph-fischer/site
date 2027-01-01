@@ -47,7 +47,7 @@ Full static build with validation:
 npm run build
 ```
 
-This is the fast incremental build. It keeps `_site/` in place so unchanged media derivatives and copied entry assets are reused, and now runs automated WCAG audits against a representative set of generated pages before the search index step.
+This is the fast incremental build. It keeps `_site/` in place so unchanged media derivatives and copied entry assets are reused, refreshes the imported open-source repository entries, and runs automated WCAG audits against a representative set of generated pages before the search index step.
 
 For a full clean rebuild:
 
@@ -164,6 +164,8 @@ npm run import:open-source
 ```
 
 Include organization repositories by setting `OPEN_SOURCE_GITHUB_ORGS` and/or `OPEN_SOURCE_CODEBERG_ORGS` in `.env`.
+The default sources are `potofcoffee` and `pfr-christoph-fischer` on GitHub plus `peregrinus` and `pfarr.tools` on Codeberg. Sermon repositories (`predigt-*`) from `pfr-christoph-fischer` are left out of the overview automatically.
+Every build refreshes the repository entries and regenerates the `/open-source/` overview.
 The full operator details are documented in [2026/docs/RUNBOOK.md](/home/christoph/Dev/sites/cfde/2026/docs/RUNBOOK.md).
 
 Optional cleanup of no-longer-present imported repositories:

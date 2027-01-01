@@ -1,25 +1,25 @@
 ---
-title: DistributionListUpdater
-summary: DistributionListUpdater =======================
-date: 2018-11-04T00:00:00.000Z
-updated: 2019-11-09T00:00:00.000Z
-repository_owner: potofcoffee
-repository_owner_url: 'https://github.com/potofcoffee'
-repository_url: 'https://github.com/potofcoffee/DistributionListUpdater'
-repository_platform: GitHub
-homepage_url: ''
-license: GPL-3.0
-license_url: 'https://github.com/potofcoffee/DistributionListUpdater/blob/master/LICENSE'
-language: C#
-tags:
-  - project
-  - open-source
-  - github
-  - user
-  - c
-technologies:
-  - C#
+title: "DistributionListUpdater"
+summary: "DistributionListUpdater ======================="
+date: 2018-11-04
+updated: 2019-11-09
+repository_owner: "potofcoffee"
+repository_owner_url: "https://github.com/potofcoffee"
+repository_url: "https://github.com/potofcoffee/DistributionListUpdater"
+repository_platform: "GitHub"
+homepage_url: ""
+license: "GPL-3.0"
+license_url: "https://github.com/potofcoffee/DistributionListUpdater/blob/master/LICENSE"
+repository_language: "C#"
 submodule_skip: true
+tags:
+  - "project"
+  - "open-source"
+  - "github"
+  - "user"
+  - "c"
+technologies:
+  - "C#"
 ---
 
 DistributionListUpdater
@@ -46,6 +46,7 @@ entsprechenden Kontakten erstellt.
 4. Führen Sie das Setup-Programm aus und übernehmen Sie die vorgeschlagenen Einstellungen.
 5. Starten Sie Outlook. Falls Sie die folgende Sicherheitsabfrage (nur beim ersten Start nach der Installation) sehen, klicken Sie auf "Installieren":
 
+
 6. Nach dem Start fragt das Add-In einmalig nach dem zu durchsuchenden Kontaktordner, sowie nach einem Ordner für die Verteilerlisten. *Bitte beachten: Der Ordner für die 
 Verteilerlisten wird bei jeder Aktualisierung durch das Add-In komplett gelöscht und neu angelegt. Legen Sie hier keine eigenen Einträge an!* Die beim ersten Start getroffene 
 Zuweisung kann jederzeit über die Schaltflächen "Ko" und "List" verändert werden.
@@ -55,9 +56,12 @@ Zuweisung kann jederzeit über die Schaltflächen "Ko" und "List" verändert wer
 
 1. Ordnen sie den Kontakten im ausgewählten Kontaktordner beliebige Kategorien zu.
 
+
 2. Klicken Sie im Bereich "Verteilerlisten" des Menübands auf die Schaltfläche "Alle aktualisieren". (Der Bereich "Verteilerlisten" erscheint unter dem Reiter "Start", wenn Sie sich im Bereich E-Mails oder Kontakte von Outlook befinden).
 
+
 3. Im Verteilerlistenordner finden Sie ihre neuen Verteilerlisten. Zum einfacheren Auffinden bei der Adresseingabe wird dem Titel der Kategorie jeweils "VL." vorangestellt.
+
 
 ## Wichtige Informationen
 
@@ -73,3 +77,4 @@ Dieses Add-In wird unter der GNU GPLv3-Lizenz angeboten. Nähere Informationen d
 
 
 <!-- managed-by: import-open-source-repos -->
+

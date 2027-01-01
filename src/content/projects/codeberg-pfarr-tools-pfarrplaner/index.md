@@ -1,29 +1,33 @@
 ---
-title: pfarrplaner
-summary: >-
-  <p align="center" <img
-  src="https://www.pfarrplaner.de/img/logo/pfarrplaner.png" alt="Pfarrplaner
-  Logo" </p
-date: 2022-12-03T00:00:00.000Z
-updated: 2026-05-27T00:00:00.000Z
-repository_owner: pfarr.tools
-repository_owner_url: 'https://pfarr.tools'
-repository_url: 'https://codeberg.org/pfarr.tools/pfarrplaner'
-repository_platform: Codeberg
-homepage_url: ''
-license: GPL 3.0+
-license_url: 'https://codeberg.org/pfarr.tools/pfarrplaner/src/branch/main/LICENSE'
-language: PHP
-tags:
-  - project
-  - open-source
-  - codeberg
-  - organization
-  - php
-technologies:
-  - PHP
+title: "pfarrplaner"
+summary: "⚠️ DEPRECATED: Dieses Repository wird nicht mehr weiterentwickelt. Pfarrplaner wurde durch die neue, Docker basierte Version im Repository pfarr tools/pfarrplaner abgelöst. Bitte verwenden Sie dieses neue Repository f..."
+date: 2022-12-03
+updated: 2026-10-19
+repository_owner: "pfarr.tools"
+repository_owner_url: "https://pfarr.tools"
+repository_url: "https://codeberg.org/pfarr.tools/pfarrplaner"
+repository_platform: "Codeberg"
+homepage_url: ""
+license: "GPL 3.0+"
+license_url: "https://codeberg.org/pfarr.tools/pfarrplaner/src/branch/main/LICENSE"
+repository_language: "PHP"
 submodule_skip: true
+tags:
+  - "project"
+  - "open-source"
+  - "codeberg"
+  - "organization"
+  - "php"
+technologies:
+  - "PHP"
 ---
+
+> **⚠️ DEPRECATED: Dieses Repository wird nicht mehr weiterentwickelt.**
+>
+> Pfarrplaner wurde durch die neue, Docker-basierte Version im Repository
+> [`pfarr-tools/pfarrplaner`](https://github.com/pfarr-tools/pfarrplaner) abgelöst.
+> Bitte verwenden Sie dieses neue Repository für aktuelle Entwicklung,
+> Installation und Betrieb.
 
 # Pfarrplaner
 
@@ -58,6 +62,18 @@ Pfarrplaner ist ein freies Projekt für Kirchengemeinden. Die Weiterentwicklung 
 
 Pfarrplaner ist als Open-Source-Software verfügbar. Gehostete Versionen werden derzeit ausschließlich für Kirchengemeinden aus dem Kirchenbezirk Balingen und dem Kirchenbezirk Herrenberg angeboten.
 
+## Docker-Betrieb
+
+Die aktuelle Docker-basierte Betriebs-, Backup- und Migrationsstruktur wird im
+separaten Repository [pfarr-tools/pfarrplaner](https://github.com/pfarr-tools/pfarrplaner)
+weiterentwickelt. Dort liegt diese Anwendung unter `src/`; das Repository
+enthält zusätzlich das zentrale `planer`-Skript, Entwicklungs- und
+Produktions-Compose-Dateien, MariaDB, Redis, MinIO, Soketi, optionale
+Mail-Unterstützung sowie die dokumentierten Backup- und Migrationsabläufe.
+
+Installations- und Migrationsanleitungen befinden sich im [Installations- und
+Migrationshandbuch](https://github.com/pfarr-tools/pfarrplaner/blob/main/docs/admin/installation-und-migration.md).
+
 Wenn Sie sich für Pfarrplaner interessieren, eine Demoversion sehen möchten oder Fragen zur Nutzung haben, wenden Sie sich bitte an [Pfarrer Christoph Fischer](https://christoph-fischer.de).
 
 ## Technische Grundlage
@@ -66,7 +82,7 @@ Pfarrplaner ist eine Anwendung auf Basis von Laravel mit Inertia.js und Vue. Das
 
 ## Danke
 
-Ein besonderer Dank gilt den Entwicklerinnen und Entwicklern des [Laravel Frameworks](https://laravel.com) sowie den Autorinnen und Autoren der eingesetzten Open-Source-Bibliotheken. Eine Übersicht der verwendeten Komponenten befindet sich in `CREDITS.md`.
+Ein besonderer Dank gilt den Entwicklerinnen und Entwicklern des [Laravel Frameworks](https://laravel.com) sowie den Autorinnen und Autoren der eingesetzten Open-Source-Bibliotheken. Eine Übersicht der verwendeten Komponenten befindet sich in CREDITS.md.
 
 ## Lizenz
 
@@ -74,3 +90,4 @@ Pfarrplaner steht unter der [GNU General Public License, Version 3](https://www.
 
 
 <!-- managed-by: import-open-source-repos -->
+

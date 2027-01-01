@@ -7,6 +7,7 @@ import { DateTime } from "luxon";
 import { copyEntryMedia } from "./scripts/copy-sermon-assets.mjs";
 import { readAudioFileSize, readMp3Duration } from "./scripts/lib/audio-metadata.mjs";
 import { loadEnv } from "./scripts/lib/env.mjs";
+import { isExcludedProjectRepositoryUrl } from "./scripts/lib/open-source-repos.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = __dirname;
@@ -87,6 +88,51 @@ function hasTag(item, tagName) {
       ? item.data.tagList
       : [];
   return raw.some((tag) => String(tag || "").trim().toLowerCase() === desired);
+}
+
+function isExcludedProject(item) {
+  return isExcludedProjectRepositoryUrl(item?.data?.repository_url);
+}
+
+function projectTimestamp(item) {
+  const value = item?.data?.updated || item?.data?.date;
+  const timestamp = new Date(value || 0).getTime();
+  return Number.isFinite(timestamp) ? timestamp : 0;
+}
+
+function buildProjectGroups(items = []) {
+  const groups = new Map();
+
+  for (const item of items) {
+    const owner = String(item?.data?.repository_owner || "").trim();
+    const key = owner ? owner.toLowerCase() : "__own__";
+    if (!groups.has(key)) {
+      groups.set(key, {
+        label: owner || "Eigene Projekte",
+        url: owner ? String(item?.data?.repository_owner_url || "").trim() : "",
+        items: [],
+        latest: 0
+      });
+    }
+    const group = groups.get(key);
+    group.items.push(item);
+    group.latest = Math.max(group.latest, projectTimestamp(item));
+    if (owner && !group.url) {
+      group.url = String(item?.data?.repository_owner_url || "").trim();
+    }
+  }
+
+  return [...groups.values()]
+    .map((group) => ({
+      ...group,
+      items: [...group.items].sort((left, right) => {
+        return projectTimestamp(right) - projectTimestamp(left)
+          || String(left?.data?.title || "").localeCompare(String(right?.data?.title || ""), "de");
+      })
+    }))
+    .sort((left, right) => {
+      return right.latest - left.latest || left.label.localeCompare(right.label, "de");
+    });
 }
 
 function isShareableItem(item) {
@@ -617,7 +663,14 @@ export default function(eleventyConfig) {
   eleventyConfig.addCollection("schoolMaterials", (collectionApi) => {
     return sortedItems(collectionApi.getFilteredByGlob("src/content/materials/**/index.md").filter((item) => isPublicItem(item) && hasTag(item, "schule")));
   });
-  eleventyConfig.addCollection("projects", (collectionApi) => sortedItems(collectionApi.getFilteredByGlob("src/content/projects/**/index.md").filter(isPublicItem)));
+  eleventyConfig.addCollection("projects", (collectionApi) => {
+    const items = collectionApi.getFilteredByGlob("src/content/projects/**/index.md").filter(isPublicItem).filter((item) => !isExcludedProject(item));
+    return sortedItems(items);
+  });
+  eleventyConfig.addCollection("projectGroups", (collectionApi) => {
+    const items = collectionApi.getFilteredByGlob("src/content/projects/**/index.md").filter(isPublicItem).filter((item) => !isExcludedProject(item));
+    return buildProjectGroups(items);
+  });
   eleventyConfig.addCollection("galleries", (collectionApi) => {
     return sortedItems(collectionApi.getAll().filter((item) => item?.url && isPublicItem(item) && hasTag(item, "gallery")));
   });

@@ -56,6 +56,8 @@ Important:
 
 `npm run build`
 
+- syncs Influence posts
+- refreshes imported open-source repository entries and prunes stale generated ones
 - generates default site icon and social assets
 - fills in missing sermon audio durations
 - validates source content
@@ -340,6 +342,9 @@ Behavior details:
 - `--prune` removes stale generated repository directories no longer returned by the configured APIs
 - stale legacy directories under `src/content/projects/imported/` are also removed when pruning
 - README content and license metadata are pulled from the upstream forge when possible
+- default sources are configured in `scripts/lib/open-source-repos.mjs` and can be overridden via the `OPEN_SOURCE_*` environment variables
+- sermon repositories (`predigt-*`) under `pfr-christoph-fischer` are excluded while the other repositories from that organization are included
+- the normal `npm run build` runs the importer with `--prune`, so the generated `/open-source/` overview is renewed automatically on every build
 
 ## 5. Manual Podcasts And Episodes
 

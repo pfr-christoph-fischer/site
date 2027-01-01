@@ -3,11 +3,48 @@ layout: layouts/page.njk
 title: Open Source
 summary: Eigene Repositories, Werkzeuge und öffentlich gepflegte Softwareprojekte.
 permalink: /open-source/
+pageClass: projects-page
 ---
-{% if collections.projects.length %}
-  {% set archiveItems = collections.projects %}
-  {% set archiveClass = null %}
-  {% include "components/archive-list.njk" %}
+{% if collections.projectGroups.length %}
+  <div class="project-groups">
+    {% for group in collections.projectGroups %}
+      {% set groupId = "project-group-" + loop.index %}
+      <section class="project-group" aria-labelledby="{{ groupId }}">
+        <h2 id="{{ groupId }}">
+          {% if group.url %}
+            <a href="{{ group.url }}" target="_blank" rel="noopener">{{ group.label }}</a>
+          {% else %}
+            {{ group.label }}
+          {% endif %}
+        </h2>
+        <table class="project-table">
+          <caption class="visually-hidden">Projekte in {{ group.label }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Projekt</th>
+              <th scope="col">Beschreibung</th>
+              <th scope="col">Stand</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in group.items %}
+              {% set entry = item.data %}
+              {% set stand = entry.updated or entry.date %}
+              <tr>
+                <th scope="row"><a href="{{ item.url }}">{{ entry.title }}</a></th>
+                <td>{{ entry.summary }}</td>
+                <td>
+                  {% if stand %}
+                    <time datetime="{{ stand | htmlDateString }}">{{ stand | readableDate("dd.MM.yyyy") }}</time>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    {% endfor %}
+  </div>
 {% else %}
   <div class="archive-placeholder">
     <p>Open-Source-Einträge können manuell angelegt oder per Importer aus GitHub und Codeberg erzeugt werden.</p>

@@ -1,25 +1,25 @@
 ---
-title: romanize
-summary: Converts positive integers to Roman numeral strings.
-date: 2026-05-05T00:00:00.000Z
-updated: 2026-05-05T00:00:00.000Z
-repository_owner: pfarr.tools
-repository_owner_url: 'https://pfarr.tools'
-repository_url: 'https://codeberg.org/pfarr.tools/romanize'
-repository_platform: Codeberg
-homepage_url: ''
-license: GPL 3.0+
-license_url: 'https://codeberg.org/pfarr.tools/romanize/src/branch/main/LICENSE'
-language: JavaScript
-tags:
-  - project
-  - open-source
-  - codeberg
-  - organization
-  - javascript
-technologies:
-  - JavaScript
+title: "romanize"
+summary: "Converts positive integers to Roman numeral strings."
+date: 2026-05-05
+updated: 2026-05-05
+repository_owner: "pfarr.tools"
+repository_owner_url: "https://pfarr.tools"
+repository_url: "https://codeberg.org/pfarr.tools/romanize"
+repository_platform: "Codeberg"
+homepage_url: ""
+license: "GPL 3.0+"
+license_url: "https://codeberg.org/pfarr.tools/romanize/src/branch/main/LICENSE"
+repository_language: "JavaScript"
 submodule_skip: true
+tags:
+  - "project"
+  - "open-source"
+  - "codeberg"
+  - "organization"
+  - "javascript"
+technologies:
+  - "JavaScript"
 ---
 
 # @pfarr.tools/romanize
@@ -95,3 +95,4 @@ GPL-3.0-or-later — © Christoph Fischer <chris@toph.de>
 
 
 <!-- managed-by: import-open-source-repos -->
+

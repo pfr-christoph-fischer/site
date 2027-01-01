@@ -51,6 +51,12 @@ jobs:
           INFLUENCE_FEED_USERNAME: ${{ secrets.INFLUENCE_FEED_USERNAME }}
           INFLUENCE_FEED_PASSWORD: ${{ secrets.INFLUENCE_FEED_PASSWORD }}
           SHARE_BATCH_URLS: ${{ vars.SHARE_BATCH_URLS }}
+          OPEN_SOURCE_GITHUB_USERS: ${{ vars.OPEN_SOURCE_GITHUB_USERS }}
+          OPEN_SOURCE_GITHUB_ORGS: ${{ vars.OPEN_SOURCE_GITHUB_ORGS }}
+          OPEN_SOURCE_GITHUB_TOKEN: ${{ secrets.OPEN_SOURCE_GITHUB_TOKEN || github.token }}
+          OPEN_SOURCE_CODEBERG_USERS: ${{ vars.OPEN_SOURCE_CODEBERG_USERS }}
+          OPEN_SOURCE_CODEBERG_ORGS: ${{ vars.OPEN_SOURCE_CODEBERG_ORGS }}
+          OPEN_SOURCE_CODEBERG_TOKEN: ${{ secrets.OPEN_SOURCE_CODEBERG_TOKEN }}
         run: npm run build:clean
 
       - name: Upload finished site
