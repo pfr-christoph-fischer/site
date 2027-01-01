@@ -8,6 +8,7 @@ dcType: Text
 {% set summaryText = entry | shareSummary %}
 {% set primaryText = summaryText + "\n\n" + originalUrl %}
 {% set bioText = summaryText + "\n\nLink in meiner Bio\n\n" + originalUrl %}
+{% set altText = entry.data.cover_alt or entry.data.coverAlt or entry.data.socialImageAlt or "" %}
 {% set complexText = entry | shareComplexText %}
 {% set batchUrls = shareConfig.batchUrls or [] %}
 <article class="shell entry-page">
@@ -23,7 +24,7 @@ dcType: Text
         type="button"
         data-fediverse-share
         data-text-target="share-primary-text"
-      >Im Fediverse veroeffentlichen</button>
+      >Im Fediverse veröffentlichen</button>
       <button
         class="button button--subtle"
         type="button"
@@ -50,6 +51,16 @@ dcType: Text
         </header>
         <textarea id="share-bio-text" class="share-field__textarea" rows="8" readonly>{{ bioText }}</textarea>
       </section>
+
+      {% if altText %}
+        <section class="share-field">
+          <header class="share-field__header">
+            <h2>Alt-Text</h2>
+            <button class="button button--subtle" type="button" data-copy-target="share-alt-text">Kopieren</button>
+          </header>
+          <textarea id="share-alt-text" class="share-field__textarea" rows="3" readonly>{{ altText }}</textarea>
+        </section>
+      {% endif %}
 
       <section class="share-field">
         <header class="share-field__header">

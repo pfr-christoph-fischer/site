@@ -404,7 +404,7 @@ function shareComplexText(item) {
     "",
     shareSummary(item),
     "",
-    "--> zum Nachhoeren und Nachlesen unter dem Link oben",
+    "--> zum Nachhören und Nachlesen unter dem Link oben",
     "",
     "--",
     "",

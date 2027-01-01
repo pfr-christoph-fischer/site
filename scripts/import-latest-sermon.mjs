@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { stdin as input, stdout as output } from "node:process";
 import { readMp3Duration } from "./lib/audio-metadata.mjs";
 import { writeCcBySa40LicenseFile } from "./lib/license-files.mjs";
+import { coverAltFromDescription, readImageDescription } from "./lib/image-metadata.mjs";
 import { loadPfarrplanerHosts } from "./lib/pfarrplaner-config.mjs";
 import {
   hasMissingMediaOptions,
@@ -318,9 +319,16 @@ async function main() {
   } else if (sermon.image && String(sermon.image).startsWith("attachments/")) {
     const imageUrl = `https://${host.host}/image/${String(sermon.image).replace("attachments/", "")}`;
     const ext = path.extname(sermon.image) || ".jpg";
-    coverFile = `${slug}${ext}`;
-    await downloadFile(imageUrl, path.join(targetDir, coverFile), host.token);
+    const candidateCoverFile = `${slug}${ext}`;
+    const downloaded = await downloadFile(imageUrl, path.join(targetDir, candidateCoverFile), host.token);
+    if (downloaded) {
+      coverFile = candidateCoverFile;
+    }
   }
+
+  const coverDescription = coverFile
+    ? readImageDescription(path.join(targetDir, coverFile))
+    : "";
 
   if (overrides.audio) {
     const ext = path.extname(overrides.audio) || ".mp3";
@@ -356,7 +364,7 @@ async function main() {
     source: "pfarrplaner",
     source_id: sourceId,
     cover: coverFile,
-    cover_alt: coverFile ? `Titelbild zur Predigt "${sermon.title}".` : null,
+    cover_alt: coverFile ? coverAltFromDescription(coverDescription, sermon.title) : null,
     audio: audioFile,
     audio_duration: audioDuration,
     listed: overrides.hidden ? false : true,
