@@ -4,13 +4,14 @@ summary: "Portable Windows Anwendung für frei konfigurierbare Gruppenkonten mit
 date: 2026-07-11
 updated: 2026-07-11
 repository_owner: "peregrinus"
-repository_owner_url: "https://christoph-fischer.de"
+repository_owner_url: "https://codeberg.org/peregrinus"
 repository_url: "https://codeberg.org/peregrinus/kathedrale-kasse"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://www.gnu.org/licenses/gpl-3.0.txt"
 repository_language: "C#"
+archived: false
 submodule_skip: true
 tags:
   - "project"

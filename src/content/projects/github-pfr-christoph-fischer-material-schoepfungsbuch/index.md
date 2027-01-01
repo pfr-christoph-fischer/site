@@ -11,6 +11,7 @@ homepage_url: ""
 license: "CC-BY-SA-4.0"
 license_url: "https://github.com/pfr-christoph-fischer/material-schoepfungsbuch/blob/main/LICENSE"
 repository_language: ""
+archived: false
 submodule_skip: true
 tags:
   - "project"

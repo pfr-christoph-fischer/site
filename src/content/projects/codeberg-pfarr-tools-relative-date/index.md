@@ -4,13 +4,14 @@ summary: "Human readable relative date descriptions in German."
 date: 2026-05-05
 updated: 2026-05-05
 repository_owner: "pfarr.tools"
-repository_owner_url: "https://pfarr.tools"
+repository_owner_url: "https://codeberg.org/pfarr.tools"
 repository_url: "https://codeberg.org/pfarr.tools/relative-date"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://codeberg.org/pfarr.tools/relative-date/src/branch/main/LICENSE"
 repository_language: "JavaScript"
+archived: false
 submodule_skip: true
 tags:
   - "project"

@@ -11,6 +11,7 @@ homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://www.gnu.org/licenses/gpl-3.0.txt"
 repository_language: "Vue"
+archived: false
 submodule_skip: true
 tags:
   - "project"

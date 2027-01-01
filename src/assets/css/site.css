@@ -107,7 +107,8 @@ a:focus-visible,
 button:focus-visible,
 audio:focus-visible,
 input:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+.project-table-wrapper:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
@@ -593,8 +594,13 @@ summary:focus-visible {
   line-height: 1.15;
 }
 
+.project-table-wrapper {
+  overflow-x: auto;
+}
+
 .project-table {
   width: 100%;
+  min-width: 36rem;
   border-collapse: collapse;
   table-layout: fixed;
 }
@@ -623,12 +629,20 @@ summary:focus-visible {
 
 .project-table th:last-child,
 .project-table td:last-child {
-  width: 18%;
+  width: 8.5rem;
   padding-right: 0;
+  white-space: nowrap;
 }
 
 .project-table tbody th {
   font-weight: 400;
+}
+
+.project-table__status {
+  display: block;
+  color: var(--color-ink-soft);
+  font-family: var(--font-ui);
+  font-size: 1rem;
 }
 
 .sermon-page__header {
@@ -1224,16 +1238,6 @@ pre {
 @media (max-width: 640px) {
   .site-footer__main {
     grid-template-columns: 1fr;
-  }
-
-  .project-table th:first-child,
-  .project-table td:first-child {
-    width: 28%;
-  }
-
-  .project-table th:last-child,
-  .project-table td:last-child {
-    width: 28%;
   }
 }
 

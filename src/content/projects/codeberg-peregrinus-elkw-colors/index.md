@@ -4,13 +4,14 @@ summary: "elkw colors ==========="
 date: 2024-11-22
 updated: 2024-11-22
 repository_owner: "peregrinus"
-repository_owner_url: "https://christoph-fischer.de"
+repository_owner_url: "https://codeberg.org/peregrinus"
 repository_url: "https://codeberg.org/peregrinus/elkw-colors"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://codeberg.org/peregrinus/elkw-colors/src/branch/main/LICENSE"
 repository_language: "SCSS"
+archived: false
 submodule_skip: true
 tags:
   - "project"

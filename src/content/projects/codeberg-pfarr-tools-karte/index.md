@@ -4,13 +4,14 @@ summary: "<p align=\"center\" <a href=\"https://karte.pfarr.tools\" target=\" bl
 date: 2023-08-11
 updated: 2024-12-03
 repository_owner: "pfarr.tools"
-repository_owner_url: "https://pfarr.tools"
+repository_owner_url: "https://codeberg.org/pfarr.tools"
 repository_url: "https://codeberg.org/pfarr.tools/karte"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://codeberg.org/pfarr.tools/karte/src/branch/main/LICENSE"
 repository_language: "CSS"
+archived: false
 submodule_skip: true
 tags:
   - "project"

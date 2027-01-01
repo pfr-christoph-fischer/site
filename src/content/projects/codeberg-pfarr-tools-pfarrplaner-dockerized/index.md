@@ -4,13 +4,14 @@ summary: "planer dockerized ================="
 date: 2026-05-28
 updated: 2026-05-28
 repository_owner: "pfarr.tools"
-repository_owner_url: "https://pfarr.tools"
+repository_owner_url: "https://codeberg.org/pfarr.tools"
 repository_url: "https://codeberg.org/pfarr.tools/pfarrplaner-dockerized"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://www.gnu.org/licenses/gpl-3.0.txt"
 repository_language: "Shell"
+archived: false
 submodule_skip: true
 tags:
   - "project"

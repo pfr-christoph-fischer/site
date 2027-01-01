@@ -11,6 +11,7 @@ homepage_url: ""
 license: "LGPL-2.1"
 license_url: "https://github.com/potofcoffee/pinpoint/blob/master/COPYING"
 repository_language: "C"
+archived: false
 submodule_skip: true
 tags:
   - "project"

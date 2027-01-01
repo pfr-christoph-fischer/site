@@ -4,13 +4,14 @@ summary: "Die Wochenspruch API gibt Zugriff auf die wichtigsten Daten zum Kirche
 date: 2024-07-09
 updated: 2026-06-02
 repository_owner: "pfarr.tools"
-repository_owner_url: "https://pfarr.tools"
+repository_owner_url: "https://codeberg.org/pfarr.tools"
 repository_url: "https://codeberg.org/pfarr.tools/wochenspruch-api"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://codeberg.org/pfarr.tools/wochenspruch-api/src/branch/main/LICENSE"
 repository_language: "PHP"
+archived: false
 submodule_skip: true
 tags:
   - "project"

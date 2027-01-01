@@ -11,6 +11,7 @@ homepage_url: ""
 license: "LGPL-3.0"
 license_url: "https://github.com/potofcoffee/distribution-list-updater/blob/master/LICENSE"
 repository_language: ""
+archived: false
 submodule_skip: true
 tags:
   - "project"

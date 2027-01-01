@@ -4,13 +4,14 @@ summary: "⚠️ DEPRECATED: Dieses Repository wird nicht mehr weiterentwickelt.
 date: 2022-12-03
 updated: 2026-10-19
 repository_owner: "pfarr.tools"
-repository_owner_url: "https://pfarr.tools"
+repository_owner_url: "https://codeberg.org/pfarr.tools"
 repository_url: "https://codeberg.org/pfarr.tools/pfarrplaner"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://codeberg.org/pfarr.tools/pfarrplaner/src/branch/main/LICENSE"
 repository_language: "PHP"
+archived: false
 submodule_skip: true
 tags:
   - "project"

@@ -16,6 +16,7 @@ const legacyOutputRoot = path.join(outputRoot, "imported");
 const includeForks = /^true$/i.test(process.env.OPEN_SOURCE_INCLUDE_FORKS || "false");
 const prune = process.argv.includes("--prune");
 const dryRun = process.argv.includes("--dry-run");
+const bestEffort = process.argv.includes("--best-effort");
 const fallbackLicenseName = "GPL 3.0+";
 const fallbackLicenseUrl = "https://www.gnu.org/licenses/gpl-3.0.txt";
 
@@ -97,13 +98,14 @@ function normalizeGithubRepo(repo, scopeType) {
 }
 
 function normalizeCodebergRepo(repo, scopeType) {
+  const owner = repo.owner?.username || repo.owner?.login || "";
   return {
     source: "codeberg",
     scopeType,
-    owner: repo.owner?.username || repo.owner?.login || "",
-    ownerUrl: repo.owner?.website || repo.owner?.html_url || "",
+    owner,
+    ownerUrl: owner ? `https://codeberg.org/${owner}` : "",
     name: repo.name,
-    slug: slugify(`codeberg-${repo.owner?.username || repo.owner?.login || "owner"}-${repo.name}`),
+    slug: slugify(`codeberg-${owner || "owner"}-${repo.name}`),
     title: repo.name,
     summary: repo.description || `${repo.name} auf Codeberg.`,
     description: repo.description || "",
@@ -262,6 +264,7 @@ function repoToMarkdown(repo) {
     `license: ${escapeYamlString(repo.license)}`,
     `license_url: ${escapeYamlString(repo.licenseUrl || "")}`,
     `repository_language: ${escapeYamlString(repo.language)}`,
+    `archived: ${repo.archived ? "true" : "false"}`,
     "submodule_skip: true",
     "tags:"
   ];
@@ -421,10 +424,32 @@ async function importCodebergRepos() {
 async function main() {
   ensureDir(outputRoot);
 
-  const imported = [
-    ...await importGithubRepos(),
-    ...await importCodebergRepos()
-  ];
+  const sourceResults = await Promise.allSettled([
+    importGithubRepos(),
+    importCodebergRepos()
+  ]);
+  const imported = [];
+  const failures = [];
+  for (const result of sourceResults) {
+    if (result.status === "fulfilled") {
+      imported.push(...result.value);
+    } else {
+      failures.push(result.reason);
+    }
+  }
+
+  if (failures.length) {
+    for (const failure of failures) {
+      console.warn(`Open-source source refresh failed: ${failure?.message || failure}`);
+    }
+    if (!bestEffort) {
+      throw failures[0];
+    }
+    if (!imported.length) {
+      console.log("Keeping existing open-source entries because no source could be refreshed.");
+      return;
+    }
+  }
 
   const deduped = new Map();
   for (const repo of imported) {
@@ -436,8 +461,9 @@ async function main() {
     written.push(writeRepoEntry(repo));
   }
 
-  const removed = prune ? pruneRemovedRepos(new Set(deduped.keys())) : [];
-  const legacyRemoved = cleanupLegacyImportedRepos();
+  const canPrune = failures.length === 0;
+  const removed = prune && canPrune ? pruneRemovedRepos(new Set(deduped.keys())) : [];
+  const legacyRemoved = canPrune ? cleanupLegacyImportedRepos() : [];
 
   console.log(`${dryRun ? "Planned" : "Imported"} ${written.length} repositories into ${outputRoot}`);
   if (removed.length) {
@@ -445,6 +471,9 @@ async function main() {
   }
   if (legacyRemoved.length) {
     console.log(`${dryRun ? "Would remove" : "Removed"} ${legacyRemoved.length} legacy repository directories from ${legacyOutputRoot}.`);
+  }
+  if (prune && !canPrune) {
+    console.log("Skipped pruning stale repositories because at least one source failed to refresh.");
   }
 }
 

@@ -4,13 +4,14 @@ summary: "Aktenbuddy =========="
 date: 2025-02-26
 updated: 2025-02-26
 repository_owner: "pfarr.tools"
-repository_owner_url: "https://pfarr.tools"
+repository_owner_url: "https://codeberg.org/pfarr.tools"
 repository_url: "https://codeberg.org/pfarr.tools/aktenbuddy"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://codeberg.org/pfarr.tools/aktenbuddy/src/branch/main/LICENSE"
 repository_language: "C#"
+archived: false
 submodule_skip: true
 tags:
   - "project"

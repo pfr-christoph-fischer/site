@@ -11,6 +11,7 @@ homepage_url: ""
 license: "GPL-3.0"
 license_url: "https://github.com/potofcoffee/schuljahr/blob/master/LICENSE"
 repository_language: "PHP"
+archived: false
 submodule_skip: true
 tags:
   - "project"

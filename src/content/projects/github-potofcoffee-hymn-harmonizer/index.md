@@ -11,6 +11,7 @@ homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://github.com/potofcoffee/hymn-harmonizer/blob/main/LICENSE"
 repository_language: "TypeScript"
+archived: false
 submodule_skip: true
 tags:
   - "project"

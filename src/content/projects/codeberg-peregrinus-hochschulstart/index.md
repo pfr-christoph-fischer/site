@@ -4,13 +4,14 @@ summary: "This PHP tool logs into hochschulstart.de, navigates through the servi
 date: 2025-08-11
 updated: 2025-08-13
 repository_owner: "peregrinus"
-repository_owner_url: "https://christoph-fischer.de"
+repository_owner_url: "https://codeberg.org/peregrinus"
 repository_url: "https://codeberg.org/peregrinus/hochschulstart"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://codeberg.org/peregrinus/hochschulstart/src/branch/main/LICENSE"
 repository_language: "PHP"
+archived: false
 submodule_skip: true
 tags:
   - "project"

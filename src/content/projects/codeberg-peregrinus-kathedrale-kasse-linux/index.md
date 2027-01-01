@@ -4,13 +4,14 @@ summary: "Portable Linux Anwendung (python3, qt6, AppImage) für frei konfigurie
 date: 2026-07-11
 updated: 2026-07-11
 repository_owner: "peregrinus"
-repository_owner_url: "https://christoph-fischer.de"
+repository_owner_url: "https://codeberg.org/peregrinus"
 repository_url: "https://codeberg.org/peregrinus/kathedrale-kasse-linux"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://www.gnu.org/licenses/gpl-3.0.txt"
 repository_language: "Python"
+archived: false
 submodule_skip: true
 tags:
   - "project"

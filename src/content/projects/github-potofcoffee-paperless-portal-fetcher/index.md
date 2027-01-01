@@ -11,6 +11,7 @@ homepage_url: ""
 license: "GPL-3.0"
 license_url: "https://github.com/potofcoffee/paperless-portal-fetcher/blob/main/LICENSE"
 repository_language: "Python"
+archived: false
 submodule_skip: true
 tags:
   - "project"

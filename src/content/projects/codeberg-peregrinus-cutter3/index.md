@@ -4,13 +4,14 @@ summary: "Voraussetzung sind Docker und Docker Compose v2. Die lokale Node Insta
 date: 2026-08-03
 updated: 2026-11-28
 repository_owner: "peregrinus"
-repository_owner_url: "https://christoph-fischer.de"
+repository_owner_url: "https://codeberg.org/peregrinus"
 repository_url: "https://codeberg.org/peregrinus/cutter3"
 repository_platform: "Codeberg"
 homepage_url: ""
 license: "GPL 3.0+"
 license_url: "https://www.gnu.org/licenses/gpl-3.0.txt"
 repository_language: "Vue"
+archived: false
 submodule_skip: true
 tags:
   - "project"

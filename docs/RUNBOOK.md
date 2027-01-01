@@ -344,7 +344,7 @@ Behavior details:
 - README content and license metadata are pulled from the upstream forge when possible
 - default sources are configured in `scripts/lib/open-source-repos.mjs` and can be overridden via the `OPEN_SOURCE_*` environment variables
 - sermon repositories (`predigt-*`) under `pfr-christoph-fischer` are excluded while the other repositories from that organization are included
-- the normal `npm run build` runs the importer with `--prune`, so the generated `/open-source/` overview is renewed automatically on every build
+- the normal `npm run build` runs the importer with `--prune --best-effort`, so the generated `/open-source/` overview is renewed automatically on every build while keeping the committed entries if an upstream forge is unavailable
 
 ## 5. Manual Podcasts And Episodes
 

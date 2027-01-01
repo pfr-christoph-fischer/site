@@ -17,31 +17,36 @@ pageClass: projects-page
             {{ group.label }}
           {% endif %}
         </h2>
-        <table class="project-table">
-          <caption class="visually-hidden">Projekte in {{ group.label }}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Projekt</th>
-              <th scope="col">Beschreibung</th>
-              <th scope="col">Stand</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for item in group.items %}
-              {% set entry = item.data %}
-              {% set stand = entry.updated or entry.date %}
+        <div class="project-table-wrapper" role="region" aria-label="Projekte in {{ group.label }}" tabindex="0">
+          <table class="project-table">
+            <caption class="visually-hidden">Projekte in {{ group.label }}</caption>
+            <thead>
               <tr>
-                <th scope="row"><a href="{{ item.url }}">{{ entry.title }}</a></th>
-                <td>{{ entry.summary }}</td>
-                <td>
-                  {% if stand %}
-                    <time datetime="{{ stand | htmlDateString }}">{{ stand | readableDate("dd.MM.yyyy") }}</time>
-                  {% endif %}
-                </td>
+                <th scope="col">Projekt</th>
+                <th scope="col">Beschreibung</th>
+                <th scope="col">Stand</th>
               </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {% for item in group.items %}
+                {% set entry = item.data %}
+                {% set stand = entry.updated or entry.date %}
+                <tr>
+                  <th scope="row"><a href="{{ item.url }}">{{ entry.title }}</a></th>
+                  <td>{{ entry.summary }}</td>
+                  <td>
+                    {% if stand %}
+                      <time datetime="{{ stand | htmlDateString }}">{{ stand | readableDate("dd.MM.yyyy") }}</time>
+                    {% endif %}
+                    {% if entry.archived %}
+                      <span class="project-table__status">Archiviert</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
       </section>
     {% endfor %}
   </div>
