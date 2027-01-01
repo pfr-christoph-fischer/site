@@ -194,9 +194,6 @@ function extractJpegDescription(buffer) {
     } else if (marker === 0xed) {
       const caption = extractIptcCaption(data);
       if (caption) fallback = fallback || caption;
-    } else if (marker === 0xfe && !fallback) {
-      const comment = cleanDescription(decodeBytes(data));
-      if (comment) fallback = comment;
     }
 
     offset = offset + 2 + length;
@@ -206,7 +203,6 @@ function extractJpegDescription(buffer) {
 
 function extractPngDescription(buffer) {
   let offset = 8;
-  let fallback = "";
   while (offset + 12 <= buffer.length) {
     const length = buffer.readUInt32BE(offset);
     const type = buffer.subarray(offset + 4, offset + 8).toString("latin1");
@@ -219,9 +215,14 @@ function extractPngDescription(buffer) {
       const separator = data.indexOf(0);
       if (separator !== -1) {
         const keyword = data.subarray(0, separator).toString("latin1").toLowerCase();
-        const value = cleanDescription(data.subarray(separator + 1).toString("utf8"));
-        if (value && ["description", "imagedescription"].includes(keyword)) return value;
-        if (value && keyword === "comment") fallback = fallback || value;
+        const rawValue = data.subarray(separator + 1);
+        if (keyword === "xml:com.adobe.xmp") {
+          const xmp = extractXmpDescription(rawValue.toString("utf8"));
+          if (xmp) return xmp;
+        } else {
+          const value = cleanDescription(decodeBytes(rawValue));
+          if (value && ["description", "imagedescription"].includes(keyword)) return value;
+        }
       }
     } else if (type === "iTXt") {
       const separator = data.indexOf(0);
@@ -241,9 +242,13 @@ function extractPngDescription(buffer) {
                 textBuffer = Buffer.alloc(0);
               }
             }
-            const value = cleanDescription(textBuffer.toString("utf8"));
-            if (value && ["description", "imagedescription"].includes(keyword)) return value;
-            if (value && keyword === "comment") fallback = fallback || value;
+            if (keyword === "xml:com.adobe.xmp") {
+              const xmp = extractXmpDescription(textBuffer.toString("utf8"));
+              if (xmp) return xmp;
+            } else {
+              const value = cleanDescription(decodeBytes(textBuffer));
+              if (value && ["description", "imagedescription"].includes(keyword)) return value;
+            }
           }
         }
       }
@@ -252,9 +257,8 @@ function extractPngDescription(buffer) {
       if (separator !== -1) {
         const keyword = data.subarray(0, separator).toString("latin1").toLowerCase();
         try {
-          const value = cleanDescription(zlib.inflateSync(data.subarray(separator + 2)).toString("utf8"));
+          const value = cleanDescription(decodeBytes(zlib.inflateSync(data.subarray(separator + 2))));
           if (value && ["description", "imagedescription"].includes(keyword)) return value;
-          if (value && keyword === "comment") fallback = fallback || value;
         } catch {
           // Ignore malformed compressed text chunks.
         }
@@ -266,7 +270,7 @@ function extractPngDescription(buffer) {
 
     offset = dataEnd + 4;
   }
-  return fallback;
+  return "";
 }
 
 function extractWebpDescription(buffer) {
